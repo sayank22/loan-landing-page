@@ -1,6 +1,5 @@
 "use client";
 import { Suspense, useEffect, useState } from "react";
-import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import {
   ArrowRight,
@@ -54,12 +53,12 @@ function ThankYouContent() {
     }
   }, [secondsLeft, applicationUrl]);
 
-  const radius = 26;
+  const radius = 20;
   const circumference = 2 * Math.PI * radius;
   const progress = secondsLeft / REDIRECT_SECONDS;
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-red-50 via-white to-red-100 flex items-center justify-center px-4 py-10">
+    <div className="relative overflow-hidden bg-gradient-to-br from-red-50 via-white to-red-100 flex items-center justify-center px-4 py-4 min-h-[calc(100svh-64px)]">
       {/* Decorative blobs */}
       <div className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-red-200/50 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-rose-300/40 blur-3xl" />
@@ -67,41 +66,36 @@ function ThankYouContent() {
       <div className="relative w-full max-w-lg animate-fadeIn">
         <div className="bg-white/90 backdrop-blur rounded-3xl shadow-2xl shadow-red-200/60 border border-red-100 overflow-hidden">
           {/* Header band */}
-          <div className="bg-gradient-to-r from-red-600 to-rose-500 px-8 pt-8 pb-14 text-center text-white">
-            <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight">
-              Thank You!
-            </h1>
-            <p className="mt-2 text-red-50 text-sm md:text-base">
-              Your loan request has been successfully received.
-            </p>
-          </div>
-
-          {/* Success badge overlapping header */}
-          <div className="-mt-10 flex justify-center">
-            <div className="relative">
-              <span className="absolute inset-0 rounded-full bg-green-400/40 animate-ping" />
-              <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-lg ring-4 ring-green-100">
-                <CheckCircle className="h-12 w-12 text-green-500" />
-              </div>
+          <div className="bg-gradient-to-r from-red-600 to-rose-500 px-6 py-5 flex items-center gap-4 text-white">
+            <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-white shadow">
+              <CheckCircle className="h-9 w-9 text-green-500" />
+            </div>
+            <div>
+              <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight leading-none">
+                Thank You!
+              </h1>
+              <p className="mt-1.5 text-red-50 text-sm md:text-base">
+                Your loan request has been successfully received.
+              </p>
             </div>
           </div>
 
-          <div className="px-6 md:px-8 pb-8 pt-5 text-center">
+          <div className="px-6 py-5 text-center">
             {/* Key message */}
-            <div className="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 flex items-start gap-3 text-left">
+            <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 flex items-start gap-3 text-left">
               <Zap className="h-5 w-5 flex-shrink-0 text-amber-500 mt-0.5" />
-              <p className="text-gray-800 text-sm md:text-base font-medium leading-relaxed">
+              <p className="text-gray-800 text-sm md:text-base font-medium leading-snug">
                 For faster loan processing, please visit our website and
                 complete the loan application form.
               </p>
             </div>
 
             {/* Steps */}
-            <div className="mt-6 grid grid-cols-3 gap-2">
+            <div className="mt-5 grid grid-cols-3 gap-2">
               {steps.map(({ icon: Icon, title, done }, i) => (
                 <div key={title} className="flex flex-col items-center">
                   <div
-                    className={`flex h-11 w-11 items-center justify-center rounded-full ${
+                    className={`flex h-10 w-10 items-center justify-center rounded-full ${
                       done
                         ? "bg-green-500 text-white"
                         : i === 1
@@ -125,50 +119,49 @@ function ThankYouContent() {
             {/* CTA */}
             <a
               href={applicationUrl}
-              className="group mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-red-600 to-rose-500 px-6 py-4 text-base md:text-lg font-bold text-white shadow-lg shadow-red-300/50 transition-all duration-200 hover:shadow-xl hover:brightness-105 active:scale-[0.98]"
+              className="group mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-red-600 to-rose-500 px-6 py-3.5 text-base md:text-lg font-bold text-white shadow-lg shadow-red-300/50 transition-all duration-200 hover:shadow-xl hover:brightness-105 active:scale-[0.98]"
             >
               Complete Your Application
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </a>
 
             {/* Countdown */}
-            <div className="mt-5 flex items-center justify-center gap-3">
-              <div className="relative h-14 w-14">
-                <svg className="h-14 w-14 -rotate-90" viewBox="0 0 60 60">
-                  <circle cx="30" cy="30" r={radius} strokeWidth="5" className="fill-none stroke-red-100" />
+            <div className="mt-4 flex items-center justify-center gap-3">
+              <div className="relative h-12 w-12">
+                <svg className="h-12 w-12 -rotate-90" viewBox="0 0 50 50">
+                  <circle cx="25" cy="25" r={radius} strokeWidth="4" className="fill-none stroke-red-100" />
                   <circle
-                    cx="30"
-                    cy="30"
+                    cx="25"
+                    cy="25"
                     r={radius}
-                    strokeWidth="5"
+                    strokeWidth="4"
                     strokeLinecap="round"
                     className="fill-none stroke-red-600 transition-[stroke-dashoffset] duration-1000 ease-linear"
                     strokeDasharray={circumference}
                     strokeDashoffset={circumference * (1 - progress)}
                   />
                 </svg>
-                <span className="absolute inset-0 flex items-center justify-center text-lg font-bold text-red-600">
+                <span className="absolute inset-0 flex items-center justify-center text-base font-bold text-red-600">
                   {secondsLeft}
                 </span>
               </div>
-              <p className="text-sm text-gray-600 text-left">
-                Redirecting you to{" "}
-                <span className="font-semibold text-gray-800">loaninneed.in</span>
-                <br />
-                in {secondsLeft} second{secondsLeft === 1 ? "" : "s"}…
+              <p className="text-sm text-gray-600">
+                Redirecting to{" "}
+                <span className="font-semibold text-gray-800">loaninneed.in</span>{" "}
+                in {secondsLeft}s…
               </p>
             </div>
           </div>
 
           {/* Trust strip */}
-          <div className="border-t border-gray-100 bg-gray-50 px-6 py-4 grid grid-cols-3 gap-2 text-[11px] md:text-xs text-gray-600">
-            <div className="flex items-center justify-center gap-1.5">
+          <div className="border-t border-gray-100 bg-gray-50 px-5 py-3 grid grid-cols-3 gap-2 text-[11px] md:text-sm text-gray-600">
+            <div className="flex items-center justify-center gap-1">
               <ShieldCheck className="h-4 w-4 text-green-600" /> 100% Secure
             </div>
-            <div className="flex items-center justify-center gap-1.5">
+            <div className="flex items-center justify-center gap-1">
               <Clock className="h-4 w-4 text-red-500" /> Quick Process
             </div>
-            <div className="flex items-center justify-center gap-1.5">
+            <div className="flex items-center justify-center gap-1">
               <BadgeCheck className="h-4 w-4 text-blue-600" /> Trusted Partners
             </div>
           </div>
